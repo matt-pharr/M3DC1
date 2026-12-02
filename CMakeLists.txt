@@ -43,6 +43,14 @@ if(PETSC_LDFLAGS_OTHER)
   set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} ${PETSC_LDFLAGS_OTHER}")
 endif()
 
+find_package(SCOREC 2.2.8 CONFIG REQUIRED)
+if(SCOREC_VERSION VERSION_GREATER_EQUAL 3)
+  message(FATAL_ERROR
+    "SCOREC core ${SCOREC_VERSION} found at ${SCOREC_DIR}, but M3D-C1 needs core 2.2.x "
+    "(>= 2.2.8, < 3.0): core 3.0 changed the PCU API used by m3dc1_scorec. "
+    "Point SCOREC_DIR or CMAKE_PREFIX_PATH at a core 2.2.x install.")
+endif()
+
 add_subdirectory(m3dc1_scorec)
 add_subdirectory(unstructured)
 
