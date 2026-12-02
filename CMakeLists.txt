@@ -8,6 +8,10 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Choose the type of build." FORCE)
 endif()
 
+if(NOT DEFINED CMAKE_INSTALL_RPATH_USE_LINK_PATH)
+  set(CMAKE_INSTALL_RPATH_USE_LINK_PATH ON)
+endif()
+
 option(M3DC1_ENABLE_OPENMP "Enable OpenMP support" OFF)
 if(M3DC1_ENABLE_OPENMP)
   find_package(OpenMP REQUIRED COMPONENTS Fortran)
